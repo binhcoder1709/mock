@@ -1,0 +1,27 @@
+# stages:
+#   - deploy
+
+# deploy_to_vps:
+#   stage: deploy
+#   only:
+#     - develop
+#   script:
+#     - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY" | base64 -d | ssh-add -
+#     - mkdir -p ~/.ssh
+#     - chmod 700 ~/.ssh
+#     - ssh-keyscan -H 103.245.236.243 >> ~/.ssh/known_hosts
+
+#     - ssh root@103.245.236.243 "cd /var/www/api-edu.binhtommy.io.vn && git pull origin develop && npm install && npm run build && pm2 restart api-edu"
+
+# send_discord_notification:
+#   stage: deploy
+#   only:
+#     - develop
+#   script:
+#     - |
+#       curl -H "Content-Type: application/json" \
+#            -X POST \
+#            -d '{"content": "✅ Deploy api nhánh develop lên VPS thành công!"}' \
+#            https://discord.com/api/webhooks/1387838768223883354/kBpDKumfr6bnjqqzcbhgMfuIWE7_9rP5fEkyJzP8HnJeFsUJddMo7fXrB8zIhJDFauAj
